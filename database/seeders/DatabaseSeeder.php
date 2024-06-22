@@ -181,5 +181,7 @@ class DatabaseSeeder extends Seeder
         IngredientsForRecipe::create(['RecipeID' => 4, 'IngredientID' => 10]);
         IngredientsForRecipe::create(['RecipeID' => 4, 'IngredientID' => 22]);
 
+        Recipe::factory()->count(50)->create();
+
     }
 }
