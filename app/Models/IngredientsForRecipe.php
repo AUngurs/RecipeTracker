@@ -10,6 +10,7 @@ class IngredientsForRecipe extends Model
     use HasFactory;
 
     protected $table = 'ingredients_for_recipe';
+    public $timestamps = false;
 
     protected $fillable = [
         'RecipeID',

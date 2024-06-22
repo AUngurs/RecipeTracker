@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('Name');
             $table->text('Instructions');
             $table->integer('Time');
-            $table->string('Difficulty');
+            $table->integer('Difficulty');
             $table->string('Picture');
             $table->timestamps();
 

@@ -10,6 +10,7 @@ class Basket extends Model
     use HasFactory;
 
     protected $table = 'baskets';
+    public $timestamps = false;
 
     protected $fillable = [
         'UserID',

@@ -10,6 +10,7 @@ class Favourite extends Model
     use HasFactory;
 
     protected $table = 'favourites';
+    public $timestamps = false;
 
     protected $fillable = [
         'UserID',
