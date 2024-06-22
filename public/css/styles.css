@@ -50,6 +50,18 @@ body {
     background-color: #37893b; /* Darker green on hover */
 }
 
+button.logout-button {
+    background-color: #E53935;
+}
+
+button.logout-button:hover {
+    background-color: #9d1717; /* Darker shade on hover */
+}
+
+.sorting-options {
+    width: 100%;
+}
+
 .recipes {
     padding: 20px;
     box-sizing: border-box;
@@ -67,7 +79,7 @@ body {
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Drop shadow for cards */
 }
 
-h2 a {
+a {
     color: inherit;
     text-decoration: none;
 }
@@ -114,6 +126,11 @@ h2 a:hover {
 .recipe-details p {
     font-size: 1.2em;
     margin-bottom: 1em;
+}
+
+li {
+    margin-left: 5%;
+    font-size: 1.2em;
 }
 
 .recipe-details .label {

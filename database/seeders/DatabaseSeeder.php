@@ -58,7 +58,7 @@ class DatabaseSeeder extends Seeder
             'UserID' => User::where('name', 'Māris Lorins')->first()->id,
             'Country' => 'Latvia',
             'Name' => 'Cūkgaļas kotletes ar sīpolu un ķimenēm',
-            'Instructions' => 'Sīpolu smalki sagriež. Liek bļodā pie maltās gaļas. Baltmaizes šķēles izmērcē pienā vai ūdenī un sasmalcinātas pievieno maltajai gaļai.Pievieno ķimenes, sāli, piparus, olu un visu ļoti labi sajauc, izveidojot viendabīgu kotlešu masu.Sakarsē pannu ar nelielu daudzumu eļļas, veido vidēja izmēra kotletes, liek cepties un visam pusēm līdz ārpuse skaisti zeltaina un gaļa vidū izcepusies.',
+            'Instructions' => 'Sīpolu smalki sagriež. Liek bļodā pie maltās gaļas. Baltmaizes šķēles izmērcē pienā vai ūdenī un sasmalcinātas pievieno maltajai gaļai. Pievieno ķimenes, sāli, piparus, olu un visu ļoti labi sajauc, izveidojot viendabīgu kotlešu masu. Sakarsē pannu ar nelielu daudzumu eļļas, veido vidēja izmēra kotletes, liek cepties uz visām pusēm līdz ārpuse skaisti zeltaina un gaļa vidū izcepusies.',
             'Time' => 45,
             'Difficulty' => 1,
             'Picture' => '',
@@ -67,7 +67,7 @@ class DatabaseSeeder extends Seeder
             'UserID' => User::where('name', 'Māris Lorins')->first()->id,
             'Country' => 'Grieķija',
             'Name' => 'Cukīni vafeles ar sieru',
-            'Instructions' => 'Cukīni sarīvē un kārtīgi nospiež sulu.Tiem pievieno olas, rīvētu sieru, ja garšo - ķiploku, bet var izlaist, tējkaroti bez kaudzes cepamo pulveri un miltus.Visu samaisa līdz iegūst viendabīgu masu.Uzkarsē biezo vafeļu pannu. To ietauko.Liek masu uz pannas un cep līdz vafeles zeltainas.Var cept lielas, vai arī mīklu likt tikai vidūcī, cepot mazas un tādējādi nedaudz samazinot arī cepšanas laiku.',
+            'Instructions' => 'Cukīni sarīvē un kārtīgi nospiež sulu. Tiem pievieno olas, rīvētu sieru, ja garšo - ķiploku, bet var izlaist, tējkaroti bez kaudzes cepamo pulveri un miltus. Visu samaisa līdz iegūst viendabīgu masu. Uzkarsē biezo vafeļu pannu. To ietauko. Liek masu uz pannas un cep līdz vafeles zeltainas. Var cept lielas, vai arī mīklu likt tikai viducī, cepot mazas un tādējādi nedaudz samazinot arī cepšanas laiku.',
             'Time' => 40,
             'Difficulty' => 3,
             'Picture' => '',
@@ -76,7 +76,7 @@ class DatabaseSeeder extends Seeder
             'UserID' => User::where('name', 'Maija Ozola')->first()->id,
             'Country' => 'Spānija',
             'Name' => 'Kabaču pankūkas ar sieru',
-            'Instructions' => 'Kabaci sarīvē uz rupjas rīves, nedaudz nospiež sulu. Kabaču masai pieliek sasmalcinātus, eļļā apceptus sīpolus,olas, rīvētu sieru, sāli, iemaisa miltus (ja nepieciešams, pieliek vēl), veidojot pabiezu mīklu.Cep nelielas pankūkas, pasniedz ar skābo krējumu.',
+            'Instructions' => 'Kabaci sarīvē uz rupjas rīves, nedaudz nospiež sulu. Kabaču masai pieliek sasmalcinātus, eļļā apceptus sīpolus, olas, rīvētu sieru, sāli, iemaisa miltus (ja nepieciešams, pieliek vēl), veidojot pabiezu mīklu. Cep nelielas pankūkas, pasniedz ar skābo krējumu.',
             'Time' => 30,
             'Difficulty' => 1,
             'Picture' => '',
@@ -85,7 +85,7 @@ class DatabaseSeeder extends Seeder
             'UserID' => User::where('name', 'Rihards Krūmiņš')->first()->id,
             'Country' => 'Latvija',
             'Name' => 'Cūkgaļas lāpstiņas šašliks ar dillēm un sīpoliem majonēzē',
-            'Instructions' => 'Gaļu sagriež kubiciņos.Sagriež biezās ripās sīpolus, sagriež dilles, liek pie gaļas.Pievieno pārējās sastāvdaļas, visu ļoti kārtīgi samaisa.Lai šašliks iemarinētos ātrāk, to neliek ledusskapī, un pēc stundas var cept. Marinādē var turēt ilgāk, būs maigāka gaļa.',
+            'Instructions' => 'Gaļu sagriež kubiciņos. Sagriež biezās ripās sīpolus, sagriež dilles, liek pie gaļas. Pievieno pārējās sastāvdaļas, visu ļoti kārtīgi samaisa. Lai šašliks iemarinētos ātrāk, to neliek ledusskapī, un pēc stundas var cept. Marinādē var turēt ilgāk, būs maigāka gaļa.',
             'Time' => 80,
             'Difficulty' => 3,
             'Picture' => '',
@@ -181,7 +181,7 @@ class DatabaseSeeder extends Seeder
         IngredientsForRecipe::create(['RecipeID' => 4, 'IngredientID' => 10]);
         IngredientsForRecipe::create(['RecipeID' => 4, 'IngredientID' => 22]);
 
-        Recipe::factory()->count(50)->create();
+        Recipe::factory()->count(200)->create();
 
     }
 }
