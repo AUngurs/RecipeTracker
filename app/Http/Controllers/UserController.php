@@ -16,6 +16,7 @@ class UserController extends Controller
                 ->join('ingredients', 'baskets.IngredientID', '=', 'ingredients.id')
                 ->select('ingredients.*')
                 ->where('baskets.UserID', $user->id)
+                ->orderBy('ingredients.Name', 'asc')
                 ->get();
         return view('user.basket', compact('user', 'ingredients'));
     }

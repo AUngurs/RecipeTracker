@@ -23,6 +23,11 @@ Route::resource('/basket', UserController::class);
 Route::resource('/myrecipes', UserController::class);
 Route::resource('/favourites', UserController::class);
 
+Route::get('/recipes/create', [RecipeController::class, 'create'])->name('recipes.create');
+Route::post('/recipes', [RecipeController::class, 'store'])->name('recipes.store');
+
+Route::delete('recipes/{id}', [RecipeController::class, 'destroy'])->name('recipes.destroy');
+
 Route::middleware(['auth'])->group(function () {
     Route::get('/basket', [UserController::class, 'basket'])->name('user.basket');
     Route::get('/myrecipes', [UserController::class, 'myrecipes'])->name('user.myrecipes');

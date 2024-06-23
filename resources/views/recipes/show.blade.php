@@ -20,4 +20,11 @@
         <p><span class="label">Instructions:</span> {{ $recipe->Instructions }}</p>
         <img src="{{ asset('images/' . $recipe->Picture) }}" alt="Recipe Picture">
     </div>
+    @can('update-recipe', $recipe)
+    <form action="{{ route('recipes.destroy', ['id' => $recipe->id]) }}" method="POST">
+        @csrf
+        @method('DELETE')
+        <button type="submit" class="delete-recipe">Delete Recipe</button>
+    </form>
+    @endcan
 @endsection

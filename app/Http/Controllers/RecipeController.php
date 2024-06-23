@@ -3,12 +3,67 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use App\Models\Recipe;
 use App\Models\User;
+use App\Models\Ingredient;
+use App\Models\IngredientsForRecipe;
 use Illuminate\Support\Facades\DB;
 
 class RecipeController extends Controller
 {
+    public function create()
+    {
+        $ingredients = Ingredient::orderBy('name', 'asc')->get();
+        return view('recipes.create', compact('ingredients'));
+    }
+    public function store(Request $request)
+    {
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'difficulty' => 'required|integer',
+            'time' => 'required|integer|min:1',
+            'country' => 'required|string|max:255',
+            'ingredients' => 'required|array',
+            'ingredients.*' => 'exists:ingredients,id',
+            'instructions' => 'required|string'
+        ]);
+
+        $recipe = new Recipe();
+        $recipe->Name = $request->input('name');
+        $recipe->Difficulty = $request->input('difficulty');
+        $recipe->Time = $request->input('time');
+        $recipe->Country = $request->input('country');
+        $recipe->UserID = auth()->id();
+        $recipe->Instructions = $request->input('instructions');
+        $recipe->Picture = '';
+        $recipe->save();
+
+        $ingredients = $request->input('ingredients', []);
+
+        $data = [];
+        foreach ($ingredients as $ingredient) {
+            $data[] = [
+                'RecipeID' => $recipe->id,
+                'IngredientID' => $ingredient,
+            ];
+        }
+
+        IngredientsForRecipe::insert($data);
+
+        $user = Auth::user();
+        $recipes = Recipe::all()->sortByDesc('created_at');
+
+        return redirect()->route('user.myrecipes', compact('user', 'recipes'));
+    }
+    public function destroy($id)
+    {
+        $recipe = Recipe::findOrFail($id);
+        $recipe->delete();
+        $user = Auth::user();
+        $recipes = Recipe::all()->sortByDesc('created_at');
+        return redirect()->route('user.myrecipes', compact('user', 'recipes'));
+    }
     public function index()
     {
         $recipes = Recipe::all()->sortByDesc('created_at');
@@ -24,6 +79,7 @@ class RecipeController extends Controller
                 ->join('ingredients', 'ingredients_for_recipe.IngredientID', '=', 'ingredients.id')
                 ->select('ingredients.*')
                 ->where('ingredients_for_recipe.RecipeID', $id)
+                ->orderBy('ingredients.Name', 'asc')
                 ->get();
 
         return view('recipes.show', compact('recipe', 'users', 'ingredients'));
