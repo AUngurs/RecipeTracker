@@ -21,7 +21,7 @@ h2 a:hover {
 
 .sidebar {
     width: 20%;
-    background-color: #333;
+    background-color: #ffffff2e;
     color: #fff;
     padding: 20px;
     box-sizing: border-box;
@@ -30,6 +30,7 @@ h2 a:hover {
     left: 0;
     height: 100%;
     overflow-y: auto;
+    border-right: 3px solid black;
 }
 
 .sidebar img {
@@ -48,12 +49,10 @@ h2 a:hover {
     margin-right: auto;
     background-color: #fff;
     color: #333;
-    font-size: 16px;
+    font-size: 22px;
     font-weight: bold;
     text-align: center;
     border: none;
-    border-radius: 5px;
-    transition: background-color 0.3s ease;
 }
 
 .sidebar button {
@@ -61,25 +60,25 @@ h2 a:hover {
     width: 100%;
     padding: 10px;
     margin-bottom: 10px;
-    background-color: #86d189;
+    background-color: #fff;
+    border: 2px solid #009405;
     font-size: 16px;
     font-weight: bold;
-    border: none;
     cursor: pointer;
-    border-radius: 5px;
+    border-radius: 10px;
     transition: background-color 0.3s ease;
 }
 
 .sidebar button:hover {
-    background-color: #4CAF50;
+    background-color: #009405;
 }
 
 button.logout-button {
-    background-color: #e75d5b;
+    border: 2px solid #e32525;
 }
 
 button.logout-button:hover {
-    background-color: #b43434;
+    background-color: #e32525;
 }
 
 .content {
@@ -95,7 +94,7 @@ button.logout-button:hover {
 .sorting-options {
     padding: 20px;
     display: flex;
-    background-color: #f2f2f2;
+    background-color: #f2f2f272;
     border-radius: 10px;
     width: 100%;
 }
@@ -124,7 +123,7 @@ button.logout-button:hover {
 }
 
 .recipe {
-    background-color: #f0f0f0;
+    background-color: #f0f0f0a8;
     padding: 20px;
     box-sizing: border-box;
     border-radius: 10px;
@@ -187,23 +186,42 @@ li {
 }
 
 .back-button,
-.delete-recipe {
+.delete-recipe,
+.edit-recipe {
     display: flex;
     align-items: center;
-    background-color: #e75d5b;
+    background-color: #fff;
     text-align: center;
     font-weight: bold;
-    border: none;
-    border-radius: 5px;
+    border-radius: 10px;
     width: 100px;
     height: 50px;
     transition: background-color 0.3s ease;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
-.back-button:hover,
+.back-button {
+    border: 2px solid #009405;
+}
+
+.back-button:hover {
+    background-color: #009405;
+}
+
+.delete-recipe {
+    border: 2px solid #e32525;
+}
+
 .delete-recipe:hover {
-    background-color: #b43434;
+    background-color: #e32525;
+}
+
+.edit-recipe {
+    border: 2px solid #efe300;
+}
+
+.edit-recipe:hover {
+    background-color: #efe300;
 }
 
 .back-button img {
@@ -217,10 +235,10 @@ li {
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: #86d189;
-    border: none;
+    background-color: #fff;
+    border: 2px solid #009405;
     font-size: 16px;
-    border-radius: 5px;
+    border-radius: 10px;
     font-weight: bold;
     width: 200px;
     height: 50px;
@@ -230,7 +248,7 @@ li {
 }
 
 .secondary-button:hover {
-    background-color: #4CAF50;
+    background-color: #009405;
 }
 
 .form-section {
@@ -261,6 +279,11 @@ li {
     border: 1px solid #ccc;
     border-radius: 5px;
     flex: 1;
+}
+
+.form-group img {
+    height: 200px;
+    object-fit: fill;
 }
 
 #difficulty {
@@ -294,9 +317,9 @@ li {
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: #86d189;
-    border: none;
-    border-radius: 5px;
+    background-color: #fff;
+    border: 2px solid #009405;
+    border-radius: 10px;
     font-weight: bold;
     font-size: 16px;
     width: 200px;
@@ -307,10 +330,11 @@ li {
 }
 
 .submit-button:hover {
-    background-color: #4CAF50;
+    background-color: #009405;
 }
 
-.delete-recipe {
+.delete-recipe,
+.edit-recipe {
     width: 200px;
     margin-top: 20px;
     margin-left: 200px;

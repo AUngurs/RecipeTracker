@@ -3,11 +3,6 @@
 @section('title', 'All Recipes')
 
 @section('content')
-    <style>
-        body {
-            background-color: #86d189; /* Replace with your desired background color */
-        }
-    </style>
     <div class="button-container">
         <div class="sorting-options">
             <div class="option">

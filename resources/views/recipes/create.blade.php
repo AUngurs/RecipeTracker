@@ -51,11 +51,30 @@
                 <label for="instructions">Instructions:</label>
                 <input type="text" id="instructions" name="instructions" required>
             </div>
+            <div class="form-group" id="preview-image" style="display: none">
+                <label>Current picture:</label>
+                <img src="#" alt="Preview Image">
+            </div>
             <div class="form-group">
                 <label for="picture">Picture:</label>
-                <input type="file" id="picture" name="picture" required>
+                <input type="file" id="picture" name="picture" onchange="previewImage(event)" required>
             </div>
         </div>
         <button type="submit" class="submit-button">Create Recipe</button>
     </form>
+@endsection
+
+@section('scripts')
+    <script>
+        function previewImage(event) {
+            var reader = new FileReader();
+            reader.onload = function() {
+                var preview = document.getElementById('preview-image');
+                var image = document.querySelector('#preview-image img');
+                image.src = reader.result;
+                preview.style.display = 'flex';
+            }
+            reader.readAsDataURL(event.target.files[0]);
+        }
+    </script>
 @endsection
