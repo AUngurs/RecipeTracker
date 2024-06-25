@@ -12,6 +12,9 @@
     <div class="sidebar">
         @auth
             <img src="{{ asset('images/profile.png') }}" alt="Profile Picture">
+            @role('admin')
+                <div class="admin-badge">ADMINISTRATOR</div>
+            @endrole
             <label>{{ auth()->user()->name }}</label>
             <a href="{{ route('user.basket') }}">
                 <button>Ingredient Basket</button>

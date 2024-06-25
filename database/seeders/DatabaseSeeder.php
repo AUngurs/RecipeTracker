@@ -8,8 +8,9 @@ use App\Models\Ingredient;
 use App\Models\IngredientsForRecipe;
 use App\Models\Recipe;
 use App\Models\User;
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Spatie\Permission\Models\Role;
+use Spatie\Permission\Models\Permission;
 
 class DatabaseSeeder extends Seeder
 {
@@ -18,11 +19,25 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        $admin_role = Role::create(['name' => 'admin']);
+        $user_role = Role::create(['name' => 'user']);
+        $admin_permission = Permission::create(['name' => 'edit recipes']);
+
+        $admin_role->givePermissionTo($admin_permission);
+
         User::create(['name' => 'Artūrs Ungurs', 'email' => 'test1@gmail.com', 'password' => 'test1']);
         User::create(['name' => 'Māris Lorins', 'email' => 'test2@gmail.com', 'password' => 'test2']);
         User::create(['name' => 'Sandra Lipeniece', 'email' => 'test3@gmail.com', 'password' => 'test3']);
         User::create(['name' => 'Maija Ozola', 'email' => 'test4@gmail.com', 'password' => 'test4']);
         User::create(['name' => 'Rihards Krūmiņš', 'email' => 'test5@gmail.com', 'password' => 'test5']);
+
+        User::all()->each(function ($user) use ($user_role) {
+            if (!$user->hasRole($user_role)) {
+                $user->assignRole($user_role);
+            }
+        });
+
+        User::where('name', 'Arturs Ungurs')->first()->assignRole($admin_role);
 
         Ingredient::create(['Name' => 'Kartupeļi']);
         Ingredient::create(['Name' => 'Vistas gaļa']);

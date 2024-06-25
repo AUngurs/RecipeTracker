@@ -23,7 +23,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Gate::define('update-recipe', function(User $user, Recipe $recipe){
-            return $user->id === $recipe->UserID;
+            return $user->id === $recipe->UserID || $user->hasRole('admin');
         });
     }
 }
