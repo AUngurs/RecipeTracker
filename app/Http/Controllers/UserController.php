@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Ingredient;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -12,13 +13,14 @@ class UserController extends Controller
     public function basket()
     {
         $user = Auth::user();
-        $ingredients = DB::table('baskets')
+        $user_ingredients = DB::table('baskets')
                 ->join('ingredients', 'baskets.IngredientID', '=', 'ingredients.id')
                 ->select('ingredients.*')
                 ->where('baskets.UserID', $user->id)
-                ->orderBy('ingredients.Name', 'asc')
-                ->get();
-        return view('user.basket', compact('user', 'ingredients'));
+                ->pluck('id')
+                ->toArray();
+        $all_ingredients = Ingredient::orderBy('Name', 'asc')->get();
+        return view('user.basket', compact('user', 'user_ingredients', 'all_ingredients'));
     }
     public function myrecipes()
     {
@@ -39,5 +41,29 @@ class UserController extends Controller
             ->where('favourites.UserID', Auth::user()->id)
             ->get();
         return view('user.favourites', compact('users', 'recipes'));
+    }
+    public function updateIngredients(Request $request)
+    {
+        $user = Auth::user();
+
+        $request->validate([
+            'ingredients' => 'required|array',
+            'ingredients.*' => 'exists:ingredients,id',
+        ]);
+
+        DB::table('baskets')->where('UserID', $user->id)->delete();
+
+        $ingredients = $request->input('ingredients', []);
+
+        $data = [];
+        foreach ($ingredients as $ingredient) {
+            $data[] = [
+                'UserID' => $user->id,
+                'IngredientID' => $ingredient,
+            ];
+        }
+        DB::table('baskets')->insert($data);
+
+        return redirect()->route('user.basket');
     }
 }

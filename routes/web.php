@@ -28,6 +28,8 @@ Route::post('/recipes', [RecipeController::class, 'store'])->name('recipes.store
 
 Route::delete('recipes/{id}', [RecipeController::class, 'destroy'])->name('recipes.destroy');
 
+Route::post('/updateIngredients', [UserController::class, 'updateIngredients'])->name('user.updateIngredients');
+
 Route::middleware(['auth'])->group(function () {
     Route::get('/basket', [UserController::class, 'basket'])->name('user.basket');
     Route::get('/myrecipes', [UserController::class, 'myrecipes'])->name('user.myrecipes');

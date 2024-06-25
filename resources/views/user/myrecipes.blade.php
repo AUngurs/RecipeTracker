@@ -7,7 +7,7 @@
         <a href="{{ route('recipes.index') }}" class="back-button">
             <img src="{{ asset('images/back-arrow.png') }}" alt="Back">
         </a>
-        <a href="{{ route('recipes.create') }}" class="create-recipe">
+        <a href="{{ route('recipes.create') }}" class="secondary-button">
             Create New Recipe
         </a>
     </div>

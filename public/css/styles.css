@@ -213,7 +213,7 @@ li {
     max-height: 50px;
 }
 
-.create-recipe {
+.secondary-button {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -229,7 +229,7 @@ li {
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
-.create-recipe:hover {
+.secondary-button:hover {
     background-color: #4CAF50;
 }
 
