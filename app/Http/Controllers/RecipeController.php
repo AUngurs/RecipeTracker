@@ -4,11 +4,12 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use App\Models\Recipe;
 use App\Models\User;
 use App\Models\Ingredient;
 use App\Models\IngredientsForRecipe;
-use Illuminate\Support\Facades\DB;
 
 class RecipeController extends Controller
 {
@@ -26,7 +27,8 @@ class RecipeController extends Controller
             'country' => 'required|string|max:255',
             'ingredients' => 'required|array',
             'ingredients.*' => 'exists:ingredients,id',
-            'instructions' => 'required|string'
+            'instructions' => 'required|string',
+            'picture' => 'required|image|mimes:jpeg,png,jpg,gif|max:10240'
         ]);
 
         $recipe = new Recipe();
@@ -36,7 +38,11 @@ class RecipeController extends Controller
         $recipe->Country = $request->input('country');
         $recipe->UserID = auth()->id();
         $recipe->Instructions = $request->input('instructions');
-        $recipe->Picture = '';
+
+        $file = $request->file('picture');
+        $path = $file->store('images', 'public');
+        $recipe->Picture = $path;
+
         $recipe->save();
 
         $ingredients = $request->input('ingredients', []);
@@ -59,6 +65,7 @@ class RecipeController extends Controller
     public function destroy($id)
     {
         $recipe = Recipe::findOrFail($id);
+        Storage::disk('public')->delete($recipe->Picture);
         $recipe->delete();
         $user = Auth::user();
         $recipes = Recipe::all()->sortByDesc('created_at');

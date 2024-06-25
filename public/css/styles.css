@@ -9,6 +9,16 @@ html {
     overflow-y: scroll; /* Always show vertical scrollbar */
 }
 
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+h2 a:hover {
+    text-decoration: underline;
+    color: inherit;
+}
+
 .sidebar {
     width: 20%;
     background-color: #333;
@@ -121,19 +131,15 @@ button.logout-button:hover {
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-h2 a:hover {
-    text-decoration: underline;
-    color: inherit;
-}
-
 .recipe h2 {
     font-size: 1.5rem;
     margin-bottom: 10px;
+}
+
+.recipe img {
+    width: 100%;
+    height: 200px;
+    object-fit: fill;
 }
 
 .recipe p {

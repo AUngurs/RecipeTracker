@@ -61,7 +61,7 @@ class DatabaseSeeder extends Seeder
             'Instructions' => 'Sīpolu smalki sagriež. Liek bļodā pie maltās gaļas. Baltmaizes šķēles izmērcē pienā vai ūdenī un sasmalcinātas pievieno maltajai gaļai. Pievieno ķimenes, sāli, piparus, olu un visu ļoti labi sajauc, izveidojot viendabīgu kotlešu masu. Sakarsē pannu ar nelielu daudzumu eļļas, veido vidēja izmēra kotletes, liek cepties uz visām pusēm līdz ārpuse skaisti zeltaina un gaļa vidū izcepusies.',
             'Time' => 45,
             'Difficulty' => 1,
-            'Picture' => '',
+            'Picture' => 'images/kotletes.jpg',
         ]);
         Recipe::create([
             'UserID' => User::where('name', 'Māris Lorins')->first()->id,
@@ -70,7 +70,7 @@ class DatabaseSeeder extends Seeder
             'Instructions' => 'Cukīni sarīvē un kārtīgi nospiež sulu. Tiem pievieno olas, rīvētu sieru, ja garšo - ķiploku, bet var izlaist, tējkaroti bez kaudzes cepamo pulveri un miltus. Visu samaisa līdz iegūst viendabīgu masu. Uzkarsē biezo vafeļu pannu. To ietauko. Liek masu uz pannas un cep līdz vafeles zeltainas. Var cept lielas, vai arī mīklu likt tikai viducī, cepot mazas un tādējādi nedaudz samazinot arī cepšanas laiku.',
             'Time' => 40,
             'Difficulty' => 3,
-            'Picture' => '',
+            'Picture' => 'images/cukini.png',
         ]);
         Recipe::create([
             'UserID' => User::where('name', 'Maija Ozola')->first()->id,
@@ -79,7 +79,7 @@ class DatabaseSeeder extends Seeder
             'Instructions' => 'Kabaci sarīvē uz rupjas rīves, nedaudz nospiež sulu. Kabaču masai pieliek sasmalcinātus, eļļā apceptus sīpolus, olas, rīvētu sieru, sāli, iemaisa miltus (ja nepieciešams, pieliek vēl), veidojot pabiezu mīklu. Cep nelielas pankūkas, pasniedz ar skābo krējumu.',
             'Time' => 30,
             'Difficulty' => 1,
-            'Picture' => '',
+            'Picture' => 'images/pankukas.jpg',
         ]);
         Recipe::create([
             'UserID' => User::where('name', 'Rihards Krūmiņš')->first()->id,
@@ -88,7 +88,7 @@ class DatabaseSeeder extends Seeder
             'Instructions' => 'Gaļu sagriež kubiciņos. Sagriež biezās ripās sīpolus, sagriež dilles, liek pie gaļas. Pievieno pārējās sastāvdaļas, visu ļoti kārtīgi samaisa. Lai šašliks iemarinētos ātrāk, to neliek ledusskapī, un pēc stundas var cept. Marinādē var turēt ilgāk, būs maigāka gaļa.',
             'Time' => 80,
             'Difficulty' => 3,
-            'Picture' => '',
+            'Picture' => 'images/sasliks.jpg',
         ]);
         
         Favourite::create(['UserID' => 1, 'RecipeID' => 1]);

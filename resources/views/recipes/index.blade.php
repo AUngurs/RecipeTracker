@@ -46,8 +46,14 @@
     <div class="recipes">
         @foreach ($recipes as $recipe)
             <div class="recipe">
-                <h2><a href="{{ route('recipes.show', $recipe->id) }}">{{ $recipe->Name }}</a></h2>
-                <p>A recipe by {{ $users->where('id', $recipe->UserID)->first()->name }}</p>
+                <img src="{{ asset('storage/' . $recipe->Picture) }}" alt="{{ $recipe->Name }}">
+                <div class="recipe-card">
+                    <h2><a href="{{ route('recipes.show', $recipe->id) }}">{{ $recipe->Name }}</a></h2>
+                    <p><strong>Difficulty:</strong> {{ $recipe->Difficulty }}</p>
+                    <p><strong>Time:</strong> {{ $recipe->Time }} minutes</p>
+                    <p><strong>Country:</strong> {{ $recipe->Country }}</p>
+                    <p><strong>Author:</strong> {{ $users->where('id', $recipe->UserID)->first()->name }}</p>
+                </div>
             </div>
         @endforeach
     </div>

@@ -8,6 +8,7 @@
     </a>
     <div class="recipe-details">
         <h2>{{ $recipe->Name }}</h2>
+        <img src="{{ asset('storage/' . $recipe->Picture) }}" alt="{{ $recipe->Name }}">
         <p><span class="label">Author:</span> {{ $users->where('id', $recipe->UserID)->first()->name }}</p>
         <p><span class="label">Country:</span> {{ $recipe->Country }}</p>
         <p><span class="label">Time:</span> {{ $recipe->Time }} minutes</p>
@@ -18,7 +19,6 @@
             @endforeach
         </p>
         <p><span class="label">Instructions:</span> {{ $recipe->Instructions }}</p>
-        <img src="{{ asset('images/' . $recipe->Picture) }}" alt="Recipe Picture">
     </div>
     @can('update-recipe', $recipe)
     <form action="{{ route('recipes.destroy', ['id' => $recipe->id]) }}" method="POST">

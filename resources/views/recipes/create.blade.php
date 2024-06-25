@@ -10,7 +10,7 @@
     </div>
     <h1>Create New Recipe</h1>
 
-    <form action="{{ route('recipes.store') }}" method="POST">
+    <form action="{{ route('recipes.store') }}" method="POST" enctype="multipart/form-data">
         @csrf
         <div class="form-section">
             <div class="form-group">
@@ -50,6 +50,10 @@
             <div class="form-group">
                 <label for="instructions">Instructions:</label>
                 <input type="text" id="instructions" name="instructions" required>
+            </div>
+            <div class="form-group">
+                <label for="picture">Picture:</label>
+                <input type="file" id="picture" name="picture" required>
             </div>
         </div>
         <button type="submit" class="submit-button">Create Recipe</button>
