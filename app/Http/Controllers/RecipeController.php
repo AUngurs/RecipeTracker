@@ -10,6 +10,7 @@ use App\Models\Recipe;
 use App\Models\User;
 use App\Models\Ingredient;
 use App\Models\IngredientsForRecipe;
+use App\Models\Favourite;
 
 class RecipeController extends Controller
 {
@@ -101,6 +102,31 @@ class RecipeController extends Controller
         $recipes = Recipe::all()->sortByDesc('created_at');
 
         return redirect()->route('user.myrecipes', compact('user', 'recipes'));
+    }
+    public function toggleFavourite($id)
+    {
+        $user = Auth::user();
+        
+        $favourite = Favourite::where('UserID', $user->id)
+                            ->where('RecipeID', $id)
+                            ->first();
+
+        if($favourite) {
+            Favourite::where('UserID', $user->id)
+                     ->where('RecipeID', $id)
+                     ->delete();
+            $isFavourite = false;
+        }else{
+            Favourite::create([
+                'UserID' => $user->id,
+                'RecipeID' => $id,
+            ]);
+            $isFavourite = true;
+        }
+
+        return response()->json(['isFavourite' => $isFavourite]);
+
+        
     }
     public function update(Request $request, string $id)
     {

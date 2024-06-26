@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Ingredient;
+use App\Models\Recipe;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -25,11 +26,7 @@ class UserController extends Controller
     public function myrecipes()
     {
         $user = Auth::user();
-        $recipes = DB::table('recipes')
-            ->join('users', 'recipes.UserID', '=', 'users.id')
-            ->select('recipes.*')
-            ->where('recipes.UserID', $user->id)
-            ->get();
+        $recipes = Recipe::where('UserID', $user->id)->get()->sortByDesc('created_at');
         return view('user.myrecipes', compact('user', 'recipes'));
     }
     public function favourites()
@@ -39,13 +36,13 @@ class UserController extends Controller
             ->join('recipes', 'favourites.RecipeID', '=', 'recipes.id')
             ->select('recipes.*')
             ->where('favourites.UserID', Auth::user()->id)
-            ->get();
+            ->get()
+            ->sortByDesc('created_at');
         return view('user.favourites', compact('users', 'recipes'));
     }
     public function updateIngredients(Request $request)
     {
         $user = Auth::user();
-
         $request->validate([
             'ingredients' => 'required|array',
             'ingredients.*' => 'exists:ingredients,id',

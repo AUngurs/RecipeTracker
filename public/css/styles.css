@@ -6,7 +6,7 @@ body {
 }
 
 html {
-    overflow-y: scroll; /* Always show vertical scrollbar */
+    overflow-y: scroll;
 }
 
 a {
@@ -21,15 +21,12 @@ h2 a:hover {
 
 .sidebar {
     width: 20%;
-    background-color: #ffffff2e;
+    background-color: #e8e8e8;
     color: #fff;
     padding: 20px;
     box-sizing: border-box;
     position: fixed;
-    top: 0;
-    left: 0;
     height: 100%;
-    overflow-y: auto;
     border-right: 3px solid black;
 }
 
@@ -47,7 +44,7 @@ h2 a:hover {
     padding: 10px;
     margin-bottom: 10px;
     margin-right: auto;
-    background-color: #fff;
+    background-color: #e8e8e8;
     color: #333;
     font-size: 22px;
     font-weight: bold;
@@ -94,7 +91,7 @@ button.logout-button:hover {
 .sorting-options {
     padding: 20px;
     display: flex;
-    background-color: #f2f2f272;
+    background-color: #e8e8e8;
     border-radius: 10px;
     width: 100%;
 }
@@ -112,7 +109,7 @@ button.logout-button:hover {
     padding: 8px;
     font-size: 14px;
     border: 1px solid #ccc;
-    border-radius: 5px;
+    border-radius: 10px;
 }
 
 .recipes {
@@ -123,22 +120,40 @@ button.logout-button:hover {
 }
 
 .recipe {
-    background-color: #f0f0f0a8;
+    background-color: #e8e8e8;
     padding: 20px;
     box-sizing: border-box;
     border-radius: 10px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
-.recipe h2 {
+.recipe-image {
+    width: 100%;
+    height: 200px;
+    object-fit: fill;
+    margin-bottom: 15px;
+}
+
+.recipe-header {
+    display: flex;
+    align-items: center;
+}
+
+.recipe-header h2 {
+    flex: 4;
+    margin: 0;
     font-size: 1.5rem;
     margin-bottom: 10px;
 }
 
-.recipe img {
-    width: 100%;
-    height: 200px;
-    object-fit: fill;
+.toggle-favourite {
+    flex: 1;
+    text-align: right;
+}
+
+.star-icon {
+    width: 50px;
+    cursor: pointer;
 }
 
 .recipe p {

@@ -33,4 +33,15 @@ class Recipe extends Model
     {
         return $this->hasMany(IngredientsForRecipe::class);
     }
+    public function isFavourite()
+    {
+        $user = auth()->user();
+        if (!$user) {
+            return false;
+        }
+    
+        return Favourite::where('UserID', $user->id)
+                        ->where('RecipeID', $this->id)
+                        ->exists();
+    }
 }
