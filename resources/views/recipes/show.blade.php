@@ -9,33 +9,33 @@
     <div class="recipe-details">
         <h2>{{ $recipe->Name }}</h2>
         <img src="{{ asset('storage/' . $recipe->Picture) }}" alt="{{ $recipe->Name }}">
-        <p><span class="label">Author:</span> {{ $users->where('id', $recipe->UserID)->first()->name }}</p>
-        <p><span class="label">Country:</span> {{ $recipe->Country }}</p>
-        <p><span class="label">Time:</span> {{ $recipe->Time }} minutes</p>
-        <p><span class="label">Difficulty:</span> {{ $recipe->Difficulty }}/5</p>
-        <p><span class="label">Ingredients:</span>
+        <p><span class="label">{{ __('messages.author') }}:</span> {{ $users->where('id', $recipe->UserID)->first()->name }}</p>
+        <p><span class="label">{{ __('messages.country') }}:</span> {{ $recipe->Country }}</p>
+        <p><span class="label">{{ __('messages.time') }}:</span> {{ $recipe->Time }} {{ __('messages.minutes') }}</p>
+        <p><span class="label">{{ __('messages.difficulty') }}:</span> {{ $recipe->Difficulty }}/5</p>
+        <p><span class="label">{{ __('messages.ingredients') }}:</span>
             @if ($ingredients->isEmpty())
-                None
+                {{ __('messages.none') }}
             @else
                 <ul>
                     @foreach ($ingredients as $ingredient)
-                        <li>{{ $ingredient->Name }}</li>
+                        <li>{{ __('ingredients.' . $ingredient->Name) }}</li>
                     @endforeach
                 </ul>
             @endif
         </p>
-        <p><span class="label">Instructions:</span> {{ $recipe->Instructions }}</p>
+        <p><span class="label">{{ __('messages.instructions') }}:</span> {{ $recipe->Instructions }}</p>
     </div>
     @can('update-recipe', $recipe)
     <form action="{{ route('recipes.edit', $recipe->id) }}" method="GET">
         @csrf
         @method('GET')
-        <button type="submit" class="edit-recipe">Edit Recipe</button>
+        <button type="submit" class="edit-recipe">{{ __('messages.edit-recipe') }}</button>
     </form>
     <form action="{{ route('recipes.destroy', $recipe->id) }}" method="POST">
         @csrf
         @method('DELETE')
-        <button type="submit" class="delete-recipe">Delete Recipe</button>
+        <button type="submit" class="delete-recipe">{{ __('messages.delete-recipe') }}</button>
     </form>
     @endcan
 @endsection

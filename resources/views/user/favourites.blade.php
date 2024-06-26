@@ -8,7 +8,7 @@
             <img src="{{ asset('images/back-arrow.png') }}" alt="Back">
         </a>
     </div>
-    <h1>My Favourites</h1>
+    <h1>{{ __('messages.my-favourites') }}</h1>
     <div class="recipes">
         @foreach ($recipes as $recipe)
             <div class="recipe">
@@ -17,11 +17,10 @@
                     <div class="recipe-header">
                         <h2><a href="{{ route('recipes.show', $recipe->id) }}">{{ $recipe->Name }}</a></h2>
                     </div>
-                    <p><strong>Difficulty:</strong> {{ $recipe->Difficulty }}</p>
-                    <p><strong>Time:</strong> {{ $recipe->Time }} minutes</p>
-                    <p><strong>Country:</strong> {{ $recipe->Country }}</p>
-                    <p><strong>Author:</strong> {{ $users->where('id', $recipe->UserID)->first()->name }}</p>
-                    
+                    <p><strong>{{ __('messages.difficulty') }}:</strong> {{ $recipe->Difficulty }}</p>
+                    <p><strong>{{ __('messages.time') }}:</strong> {{ $recipe->Time }} {{ __('messages.minutes') }}</p>
+                    <p><strong>{{ __('messages.country') }}:</strong> {{ $recipe->Country }}</p>
+                    <p><strong>{{ __('messages.author') }}:</strong> {{ $users->where('id', $recipe->UserID)->first()->name }}</p>
                 </div>
             </div>
         @endforeach

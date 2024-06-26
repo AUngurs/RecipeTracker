@@ -8,10 +8,10 @@
             <img src="{{ asset('images/back-arrow.png') }}" alt="Back">
         </a>
         <a href="{{ route('recipes.create') }}" class="secondary-button">
-            Create New Recipe
+            {{ __('messages.create-new-recipe') }}
         </a>
     </div>
-    <h1>My Recipes</h1>
+    <h1>{{ __('messages.my-recipes') }}</h1>
     <div class="recipes">
         @foreach ($recipes as $recipe)
             <div class="recipe">
@@ -25,11 +25,10 @@
                             </div>
                         @endauth
                     </div>
-                    <p><strong>Difficulty:</strong> {{ $recipe->Difficulty }}</p>
-                    <p><strong>Time:</strong> {{ $recipe->Time }} minutes</p>
-                    <p><strong>Country:</strong> {{ $recipe->Country }}</p>
-                    <p><strong>Author:</strong> {{ $user->name }}</p>
-                    
+                    <p><strong>{{ __('messages.difficulty') }}:</strong> {{ $recipe->Difficulty }}</p>
+                    <p><strong>{{ __('messages.time') }}:</strong> {{ $recipe->Time }} {{ __('messages.minutes') }}</p>
+                    <p><strong>{{ __('messages.country') }}:</strong> {{ $recipe->Country }}</p>
+                    <p><strong>{{ __('messages.author') }}:</strong> {{ $user->name }}</p>
                 </div>
             </div>
         @endforeach

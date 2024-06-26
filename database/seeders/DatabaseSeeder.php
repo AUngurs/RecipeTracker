@@ -39,35 +39,35 @@ class DatabaseSeeder extends Seeder
 
         User::where('name', 'Arturs Ungurs')->first()->assignRole($admin_role);
 
-        Ingredient::create(['Name' => 'Kartupeļi']);
-        Ingredient::create(['Name' => 'Vistas gaļa']);
-        Ingredient::create(['Name' => 'Liellopa gaļa']);
-        Ingredient::create(['Name' => 'Cūkgaļa']);
-        Ingredient::create(['Name' => 'Paprika']);
-        Ingredient::create(['Name' => 'Burkāni']);
-        Ingredient::create(['Name' => 'Milti']);
-        Ingredient::create(['Name' => 'Makaroni']);
-        Ingredient::create(['Name' => 'Rīsi']);
-        Ingredient::create(['Name' => 'Sīpoli']);
-        Ingredient::create(['Name' => 'Griķi']);
-        Ingredient::create(['Name' => 'Lasis']);
-        Ingredient::create(['Name' => 'Banāni']);
-        Ingredient::create(['Name' => 'Piens']);
-        Ingredient::create(['Name' => 'Olas']);
-        Ingredient::create(['Name' => 'Tomāti']);
-        Ingredient::create(['Name' => 'Ķiploki']);
-        Ingredient::create(['Name' => 'Sāls']);
-        Ingredient::create(['Name' => 'Tomātu mērce']);
-        Ingredient::create(['Name' => 'Sviests']);
-        Ingredient::create(['Name' => 'Siers']);
-        Ingredient::create(['Name' => 'Dilles']);
-        Ingredient::create(['Name' => 'Cukurs']);
-        Ingredient::create(['Name' => 'Baltmaize']);
-        Ingredient::create(['Name' => 'Ķimenes']);
-        Ingredient::create(['Name' => 'Pipari']);
-        Ingredient::create(['Name' => 'Eļļa']);
-        Ingredient::create(['Name' => 'Cukīni']);
-        Ingredient::create(['Name' => 'Kabacis']);
+        Ingredient::create(['Name' => 'potatoes']);
+        Ingredient::create(['Name' => 'chicken-meat']);
+        Ingredient::create(['Name' => 'beef-meat']);
+        Ingredient::create(['Name' => 'pork-meat']);
+        Ingredient::create(['Name' => 'paprika']);
+        Ingredient::create(['Name' => 'carrots']);
+        Ingredient::create(['Name' => 'flour']);
+        Ingredient::create(['Name' => 'pasta']);
+        Ingredient::create(['Name' => 'rice']);
+        Ingredient::create(['Name' => 'onions']);
+        Ingredient::create(['Name' => 'buckwheat']);
+        Ingredient::create(['Name' => 'salmon']);
+        Ingredient::create(['Name' => 'bananas']);
+        Ingredient::create(['Name' => 'milk']);
+        Ingredient::create(['Name' => 'eggs']);
+        Ingredient::create(['Name' => 'tomatoes']);
+        Ingredient::create(['Name' => 'garlic']);
+        Ingredient::create(['Name' => 'salt']);
+        Ingredient::create(['Name' => 'tomato-sauce']);
+        Ingredient::create(['Name' => 'butter']);
+        Ingredient::create(['Name' => 'cheese']);
+        Ingredient::create(['Name' => 'dill']);
+        Ingredient::create(['Name' => 'sugar']);
+        Ingredient::create(['Name' => 'white-bread']);
+        Ingredient::create(['Name' => 'cumin']);
+        Ingredient::create(['Name' => 'pepper']);
+        Ingredient::create(['Name' => 'oil']);
+        Ingredient::create(['Name' => 'zucchini']);
+        Ingredient::create(['Name' => 'squash']);
 
         Recipe::create([
             'UserID' => User::where('name', 'Māris Lorins')->first()->id,
